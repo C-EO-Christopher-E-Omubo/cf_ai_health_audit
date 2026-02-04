@@ -1,0 +1,20 @@
+name = "health-audit-app"
+main = "src/entry.py"
+compatibility_date = "2026-02-03"
+compatibility_flags = ["python_workers"]
+
+[ai]
+binding = "AI"
+
+[[durable_objects.bindings]]
+name = "USER_STATE"
+class_name = "UserState"
+
+[[workflows]]
+name = "BILL_AUDIT_WORKFLOW"
+binding = "MY_WORKFLOW"
+class_name = "BillAuditWorkflow"
+
+[[migrations]]
+tag = "v2"
+new_sqlite_classes = [ "UserState" ]
